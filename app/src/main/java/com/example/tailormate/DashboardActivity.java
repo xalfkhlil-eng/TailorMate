@@ -12,8 +12,7 @@ import androidx.appcompat.app.AppCompatActivity;
 public class DashboardActivity extends AppCompatActivity {
 
     private DatabaseHandler db;
-    private TextView tvShopName, tvCustomerCount, tvPending, tvTrial;
-
+    private TextView tvShopName, tvCustomerCount;
     @Override
     protected void onCreate(Bundle savedInstanceState) {
         super.onCreate(savedInstanceState);
@@ -24,8 +23,7 @@ public class DashboardActivity extends AppCompatActivity {
 
         tvShopName = findViewById(R.id.tvShopName);
         tvCustomerCount = findViewById(R.id.tvCustomerCount);
-        tvPending = findViewById(R.id.tvPending);
-        tvTrial = findViewById(R.id.tvTrial);
+
 
         // 2. Buttons
         findViewById(R.id.tvViewAll).setOnClickListener(v ->
@@ -50,8 +48,7 @@ public class DashboardActivity extends AppCompatActivity {
         super.onResume();
         tvShopName.setText(db.getSetting("shop_name", "My Atelier"));
         tvCustomerCount.setText(String.valueOf(db.getCustomerCount()));
-        tvPending.setText(String.valueOf(db.countPendingOrders()));
-        tvTrial.setText(String.valueOf(db.countOrdersByStatus(Order.STATUS_READY_FOR_TRIAL)));
+
     }
 
 }
