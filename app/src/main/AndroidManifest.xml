@@ -41,6 +41,9 @@
         <activity
             android:name=".CustomersActivity"
             android:exported="false" />
+        <activity
+            android:name=".SettingsActivity"
+            android:exported="false" />
 
     </application>
 

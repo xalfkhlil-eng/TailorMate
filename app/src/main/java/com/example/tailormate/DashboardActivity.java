@@ -42,6 +42,8 @@ public class DashboardActivity extends AppCompatActivity {
                 startActivity(new Intent(this, GarmentSelectionActivity.class)));
         findViewById(R.id.btnHistory).setOnClickListener(v ->
                 startActivity(new Intent(this, MeasurementHistoryActivity.class)));
+        findViewById(R.id.btnSettings).setOnClickListener(v ->
+                startActivity(new Intent(this, SettingsActivity.class)));
     }
 
     // 3. Reload the numbers every time we come back to this screen
