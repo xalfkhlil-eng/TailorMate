@@ -127,7 +127,7 @@ public class CustomersActivity extends AppCompatActivity {
     private void confirmDelete(Customer c) {
         new AlertDialog.Builder(this)
                 .setTitle("Delete customer")
-                .setMessage("Delete " + c.getName() + " with all his measurements and orders?")
+                .setMessage("Delete " + c.getName() + " with all his measurements?")
                 .setPositiveButton("Delete", (d, which) -> {
                     db.deleteCustomer(c.getID());
                     Toast.makeText(this, "Customer deleted", Toast.LENGTH_SHORT).show();
