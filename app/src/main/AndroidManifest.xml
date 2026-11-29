@@ -42,6 +42,14 @@
             android:name=".CustomersActivity"
             android:exported="false" />
 
+        <activity
+            android:name=".CustomerProfileActivity"
+            android:exported="false" />
+
+        <activity
+            android:name=".EditCustomerActivity"
+            android:exported="false" />
+
     </application>
 
 </manifest>
