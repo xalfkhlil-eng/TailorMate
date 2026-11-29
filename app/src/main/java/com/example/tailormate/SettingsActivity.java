@@ -1,5 +1,6 @@
 package com.example.tailormate;
 
+import android.content.Intent;
 import android.os.Bundle;
 import android.widget.ArrayAdapter;
 import android.widget.Button;
@@ -37,6 +38,27 @@ public class SettingsActivity extends AppCompatActivity {
         loadSettings();
 
         btnSaveSettings.setOnClickListener(v -> saveSettings());
+
+        // Bottom Navigation
+        findViewById(R.id.navHome).setOnClickListener(v ->
+                openTab(DashboardActivity.class));
+
+        findViewById(R.id.navCustomers).setOnClickListener(v ->
+                openTab(CustomersActivity.class));
+
+        findViewById(R.id.navMeasurements).setOnClickListener(v ->
+                openTab(MeasurementHistoryActivity.class));
+
+        // Already on Settings screen
+        findViewById(R.id.navSettings).setOnClickListener(v -> { });
+    }
+
+    private void openTab(Class<?> destination) {
+        Intent intent = new Intent(this, destination);
+        intent.addFlags(Intent.FLAG_ACTIVITY_CLEAR_TOP |
+                Intent.FLAG_ACTIVITY_SINGLE_TOP);
+        startActivity(intent);
+        finish();
     }
 
     private void setupSpinners() {
